@@ -1,70 +1,130 @@
 ﻿import os
+import time
+
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+
+import warnings
+warnings.filterwarnings("ignore")
+
 import sys
+import json
 import numpy as np
 import tensorflow as tf
+from tensorflow.keras.preprocessing import image
 
-CLASS_NAMES = [
-    "Carton",
-    "Paper_and_Cardboard",
-    "Plastics",
-    "Textiles",
-    "Wood"
-]
+tf.get_logger().setLevel("ERROR")
 
+# =========================
+# Paths
+# =========================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(os.path.dirname(BASE_DIR), "mobilenet_trash_model.keras")
+CLASS_NAMES_PATH = os.path.join(os.path.dirname(BASE_DIR), "class_names.json")
+
+# =========================
+# Settings
+# =========================
 IMG_SIZE = (224, 224)
+UNKNOWN_THRESHOLD = 0.70
 
-CURRENT_DIR = os.path.dirname(__file__)
-PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
 
-MODEL_PATH = os.path.join(PROJECT_ROOT, "mobilenet_trash_model.h5")
+def load_class_names():
+    if not os.path.exists(CLASS_NAMES_PATH):
+        raise FileNotFoundError(
+            f"class_names.json not found: {CLASS_NAMES_PATH}\n"
+            "Run this command first:\n"
+            "python .\\dataset\\test.py"
+        )
 
-if not os.path.exists(MODEL_PATH):
-    print("Model not found:", MODEL_PATH)
-    sys.exit()
+    with open(CLASS_NAMES_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
 
-if len(sys.argv) < 2:
-    print("Please give image path.")
-    print("Example:")
-    print("python dataset/predict_image.py test_images/plastic_test.jpg")
-    sys.exit()
 
-IMAGE_PATH = sys.argv[1]
+def load_trained_model():
+    if not os.path.exists(MODEL_PATH):
+        raise FileNotFoundError(
+            f"Model not found: {MODEL_PATH}\n"
+            "Run this command first:\n"
+            "python .\\dataset\\test.py"
+        )
 
-if not os.path.exists(IMAGE_PATH):
-    print("Image not found:", IMAGE_PATH)
-    sys.exit()
+    return tf.keras.models.load_model(MODEL_PATH, compile=False)
 
-from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
-model = tf.keras.models.load_model(
-    MODEL_PATH,
-    compile=False,
-    safe_mode=False,
-    custom_objects={
-        "preprocess_input": preprocess_input
+def prepare_image(img_path):
+    if not os.path.exists(img_path):
+        raise FileNotFoundError(f"Image not found: {img_path}")
+
+    img = image.load_img(img_path, target_size=IMG_SIZE)
+    img_array = image.img_to_array(img)
+    img_array = np.expand_dims(img_array, axis=0)
+
+    # Do not preprocess here.
+    # The model already has Rescaling inside it.
+    return img_array
+
+
+def predict_image(img_path):
+    model = load_trained_model()
+    class_names = load_class_names()
+
+    model_classes = model.output_shape[-1]
+
+    print("Model output classes:", model_classes)
+    print("Class names count:", len(class_names))
+    print("Class names:", class_names)
+
+    if model_classes != len(class_names):
+        raise ValueError(
+            "\nERROR: Model classes and class_names.json are not the same.\n"
+            f"Model predicts: {model_classes} classes\n"
+            f"class_names.json has: {len(class_names)} classes\n\n"
+            "Run this command again:\n"
+            "python .\\dataset\\test.py\n"
+        )
+
+    img_array = prepare_image(img_path)
+
+    
+
+    predictions = model.predict(img_array, verbose=0)[0]
+
+    
+
+    best_index = int(np.argmax(predictions))
+    best_confidence = float(predictions[best_index])
+    best_class = class_names[best_index]
+
+    print("\nPrediction scores:")
+    for name, score in zip(class_names, predictions):
+        print(f"{name}: {score:.4f}")
+
+    print("\nFinal result:")
+
+    if best_confidence < UNKNOWN_THRESHOLD:
+        print("Class: other")
+        print(f"Confidence: {best_confidence:.2%}")
+        return {
+            "class": "other",
+            "confidence": best_confidence
+        }
+
+    print(f"Class: {best_class}")
+    print(f"Confidence: {best_confidence:.2%}")
+
+    return {
+        "class": best_class,
+        "confidence": best_confidence
     }
-)
 
-img = tf.keras.utils.load_img(
-    IMAGE_PATH,
-    target_size=IMG_SIZE
-)
 
-img_array = tf.keras.utils.img_to_array(img)
-img_array = np.expand_dims(img_array, axis=0)
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage:")
+        print("python .\\dataset\\predict_image.py .\\test_images\\image.jpg")
+        sys.exit(1)
 
-predictions = model.predict(img_array)
-
-predicted_index = np.argmax(predictions[0])
-predicted_class = CLASS_NAMES[predicted_index]
-confidence = predictions[0][predicted_index] * 100
-
-print("\nPrediction result:")
-print("------------------")
-print("Image:", IMAGE_PATH)
-print("Predicted class:", predicted_class)
-print(f"Confidence: {confidence:.2f}%")
-
-print("\nAll probabilities:")
-for class_name, probability in zip(CLASS_NAMES, predictions[0]):
-    print(f"{class_name}: {probability * 100:.2f}%")
+    image_path = sys.argv[1]
+    predict_image(image_path)
