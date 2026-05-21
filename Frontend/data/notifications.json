@@ -1,0 +1,147 @@
+[
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 20:00:39"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 20:00:39"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 18:23:07"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 18:23:07"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 17:53:05"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 17:53:04"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 17:01:33"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:54:51"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:54:51"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:43:39"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:43:38"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:43:36"
+    },
+    {
+        "message": "Critical Alert: Sorting system stopped because of blockage.",
+        "level": "critical",
+        "time": "2026-05-15 16:43:35"
+    },
+    {
+        "message": "Critical Alert: Sorting system stopped because of blockage.",
+        "level": "critical",
+        "time": "2026-05-15 16:43:34"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:43:33"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:43:32"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:40:55"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:40:55"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:40:53"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:40:52"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:24:55"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:24:54"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:24:54"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:24:54"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:24:53"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:24:53"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:24:52"
+    },
+    {
+        "message": "System stopped manually.",
+        "level": "warning",
+        "time": "2026-05-15 16:24:40"
+    },
+    {
+        "message": "System started successfully.",
+        "level": "info",
+        "time": "2026-05-15 16:24:39"
+    }
+]
